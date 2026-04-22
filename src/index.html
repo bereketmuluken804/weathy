@@ -1,15 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather | Your Tool  </title>
+    <title>Weather | Your Tool </title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    
 
-    
+<body>
+    <header class="header">
+        <div class="logo">weathy</div>
+
+        <div class="search-container">
+            <input type="text" placeholder="Search location..." />
+            <button class="search-btn">
+                <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/search.svg" alt="search">
+            </button>
+        </div>
+    </header>
+    <main>
+        <div id="weather-card">
+            <h2 class="city">Addis Ababa</h2>
+
+            <div class="main-details">
+                <div class="temp">24°C</div>
+                <div class="condition-detail">
+                    <div class="cond-logo">☁️</div>
+                    Cloudy
+                </div>
+            </div>
+
+            <div class="details">
+                <div class="item">
+                    <span>Humidity</span>
+                    <p>60%</p>
+                </div>
+
+                <div class="item">
+                    <span>Wind</span>
+                    <p>12 km/h</p>
+                </div>
+
+                <div class="item">
+                    <span>Precipitation</span>
+                    <p>25%</p>
+                </div>
+            </div>
+        </div>
+        <div class="forecast">
+            <h3>7-Day Forecast</h3>
+
+            <div class="day">
+                <span>Mon</span>
+                <span>☀️</span>
+                <span>24° / 14°</span>
+            </div>
+
+            <div class="day">
+                <span>Tue</span>
+                <span>⛅</span>
+                <span>22° / 13°</span>
+            </div>
+
+            
+        </div>
+    </main>
+
     <script src="index.js"></script>
 </body>
+
 </html>
