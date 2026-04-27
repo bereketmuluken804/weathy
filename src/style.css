@@ -119,6 +119,7 @@ body {
 }
 main {
     display: flex;
+    flex-direction: column;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
@@ -128,6 +129,7 @@ main {
 
 #weather-card {
     width: clamp(320px, 70vw, 600px);
+    
     padding: 1.5rem;   
     border-radius: 25px;
 
@@ -137,22 +139,23 @@ main {
     -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.245);
     color:  #f5f5f5;
-    height: 35vh;
     display: flex;
+    min-height: 40vh;
     flex-direction: column;
     justify-content: space-around;
 
 }
 .city {
-  font-size: 1.2rem;
+  font-size: 2rem;
   margin-bottom: 0.5rem;
 }
 .main-details {
-  font-size: clamp(1rem, 1.5rem, 3rem);
+  font-size: 1.8rem;
   font-weight: bold;
   margin-bottom: 1rem;
   display: flex;
   gap: 20%;
+  padding: 5px;
   
 }
 .details {
@@ -188,7 +191,8 @@ main {
 }
 
 .forecast {
-    width: clamp(300px, 70vw, 600px);
+  width: clamp(300px, 70vw, 600px);
+  min-height: 70vh;
   padding: 1rem;
   border-radius: 16px;
 
@@ -196,22 +200,46 @@ main {
   backdrop-filter: blur(12px);
 
   color: white;
+  display: flex;
+  flex-direction: column;
+  
 }
 
-.forecast h3 {
+.days {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex: 1;
+
+}
+.forecast h2 {
   margin-bottom: 1rem;
-  font-size: 1rem;
+  
 }
 
 .day {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
+  min-height: 5vh;
+  font-size: 1.1rem;
   padding: 0.5rem 0;
   border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
 .day:last-child {
   border-bottom: none;
+}
+.error-box {
+  display: flex;
+  justify-content: end;
+  width: 70%;
+  color: rgb(255, 192, 192);
+  font-size: 1.2rem;
+  height: 3vh;
+}
+
+.error-box p {
+  display: none;
+  font-size: inherit;
 }
