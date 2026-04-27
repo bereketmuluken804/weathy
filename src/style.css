@@ -106,6 +106,7 @@ body {
   padding: 0.4rem;
   font-size: 1.1rem;
   background-color: rgba(255, 255, 255, 0);
+  color: #5a5a5a;
 }
 .search-btn {
   border: none;
@@ -118,7 +119,7 @@ body {
 }
 main {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     margin: 1.5rem;
@@ -126,7 +127,7 @@ main {
 }
 
 #weather-card {
-    width: clamp(300px, 70vw, 600px);
+    width: clamp(320px, 70vw, 600px);
     padding: 1.5rem;   
     border-radius: 25px;
 
@@ -147,7 +148,7 @@ main {
   margin-bottom: 0.5rem;
 }
 .main-details {
-  font-size: 2rem;
+  font-size: clamp(1rem, 1.5rem, 3rem);
   font-weight: bold;
   margin-bottom: 1rem;
   display: flex;
@@ -163,15 +164,19 @@ main {
 
 .item {
     border-radius: 10px;
+    padding:0.5rem;
     border: 1px solid rgba(255, 255, 255, 0.512);
     flex: 0.8;
     text-align: center;
-     background: rgba(255, 255, 255, 0.103);
+    background: rgba(255, 255, 255, 0.103);
+    
 
 }
 .item span {
   font-size: 0.9rem;
   opacity: 0.8;
+  display: inline-flex;
+  gap: 5px;
 }
 .item p {
   margin: 0;
