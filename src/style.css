@@ -84,9 +84,18 @@ body {
 }
 
 .logo {
-    font-size: 2rem;
-    font-weight: bold;
-    color:aliceblue
+  font-family: 'Montserrat', sans-serif;
+  width: 140px;
+  font-weight: 900;
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: -4px;
+  background: linear-gradient(to right, rgba(61, 5, 230, 0.855), rgb(0, 119, 128));
+  
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
 }
 
 .search-container {
@@ -151,6 +160,7 @@ main {
 .main-details {
   font-size: 1.8rem;
   font-weight: bold;
+  font-family: 'Inter', sans-serif;
   margin-bottom: 1rem;
   display: flex;
   gap: 20%;
@@ -172,7 +182,7 @@ main {
     flex: 0.8;
     text-align: center;
     background: rgba(255, 255, 255, 0.103);
-    
+    font-family: 'Inter', sans-serif;
 
 }
 .item span {
@@ -188,6 +198,7 @@ main {
 .condition-detail {
     display: flex;
     gap: 10px;
+    
 }
 
 .forecast {
@@ -210,6 +221,7 @@ main {
   flex-direction: column;
   justify-content: space-around;
   flex: 1;
+  ;
 
 }
 .forecast h2 {
@@ -221,13 +233,16 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-family: 'Inter', sans-serif;
   height: 5vh;
   font-size: 1.1rem;
   padding: 0.5rem 0;
   border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 .day .temp {
-  width: 100px;
+  width: 120px;
+  display: flex;
+  justify-content: center;
 }
 .icon {
   font-size: 2rem;
@@ -242,4 +257,22 @@ main {
   min-height: 5vh;
   color: rgb(255, 192, 192);
   font-size: 1.2rem;
+}
+
+footer {
+  border-top: 1px solid white;
+  margin: 1rem;
+  padding: 10px 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap:10px;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bolder;
+  font-family: 'Courier New', Courier, monospace;
+}
+footer svg{
+  fill: white;
 }
