@@ -1,3 +1,5 @@
+import "./style.css";
+
 const API_KEY = '8UH2YCLZ2M8DDER567X4HLJCN';
 const Base_API = 'https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/';
 
@@ -71,17 +73,18 @@ const input = document.querySelector("input");
 const card = document.querySelector("#weather-card");
 const forcastDays = document.querySelector(".days");
 const searchBtn = document.querySelector(".search-btn");
-const errorbox = document.querySelector(".error-box");
+const msgbox = document.querySelector(".error-box");
 
 
 async function get_weather(location){
     try {
-        response = await fetch(`${Base_API}${location}?unitGroup=metric&key=${API_KEY}`);
-        result = await response.json();
+        const response = await fetch(`${Base_API}${location}?unitGroup=metric&key=${API_KEY}`);
+        const result = await response.json();
         return result;
     }
     catch(err) {
-        errorbox.textContent = "City Not Found";
+        msgbox.textContent = "City Not Found";
+        return null;
     }
 }
 
@@ -97,12 +100,12 @@ function updateUI(data){
     let current = data.currentConditions;
     let days = data.days;
     console.log(data)
-    errorbox.textContent = "";
+    msgbox.textContent = "";
     card.innerHTML = `
      <h1 class="city">${data.resolvedAddress}</h1>
 
             <div class="main-details">
-                <div class="temp">${current.temp} °C</div>
+                <div class="detail-temp">${current.temp} <span id="degree">°C</span></div>
                 <div class="condition-detail">
                     <div class="cond-logo">${weatherIcons[current.icon].icon}</div>
                     ${current.conditions}
@@ -168,18 +171,19 @@ function formatString(text){
 
 function handleSearch(){
     const inp_value = input.value;
-
     input.value = "";
-
     const location = formatString(inp_value);
 
     if(!location){
-        errorbox.textContent = "Insert city name.";
-        return
+        msgbox.textContent = "Insert city name.";
+        return;
     };
-    errorbox.textContent = "Loading...";
-    let res = get_weather(location).then(
+
+    msgbox.textContent = "Loading...";
+    const res = get_weather(location).then(
         (data) =>{
+        if(data)
+            console.log(data)
             updateUI(data);
         }
     )

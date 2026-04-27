@@ -158,21 +158,23 @@ main {
   margin-bottom: 0.5rem;
 }
 .main-details {
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   font-weight: bold;
   font-family: 'Inter', sans-serif;
   margin-bottom: 1rem;
   display: flex;
-  gap: 20%;
+  gap: 15%;
   padding: 5px;
-  
 }
+
 .details {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
   gap: 5px;
-
+}
+.detail-temp {
+  min-width: 100px
 }
 
 .item {
@@ -197,6 +199,7 @@ main {
 }
 .condition-detail {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     
 }
