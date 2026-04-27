@@ -71,7 +71,7 @@ const input = document.querySelector("input");
 const card = document.querySelector("#weather-card");
 const forcastDays = document.querySelector(".days");
 const searchBtn = document.querySelector(".search-btn");
-const errorbox = document.querySelector(".error-box p");
+const errorbox = document.querySelector(".error-box");
 
 
 async function get_weather(location){
@@ -135,6 +135,7 @@ function updateUI(data){
                 </div>
             </div>
     `
+    forcastDays.innerHTML = "";
     for(let i=1; i < 7; i++ ){
         const date =days[i].datetime;
         const dayName = getDayName(date);
@@ -146,8 +147,8 @@ function updateUI(data){
         day.classList.add("day");
         day.innerHTML = `
                 <span>${dayName}</span>
-                <span>${icon}</span>
-                <span>${tempmax} / ${tempmin} °C</span>
+                <span class="icon">${icon}</span>
+                <span class="temp">${tempmax} / ${tempmin} °C</span>
         `;
         
         forcastDays.appendChild(day);
