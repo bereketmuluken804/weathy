@@ -234,12 +234,8 @@ main {
   display: flex;
   justify-content: end;
   width: 70%;
+  height: 3vh;
   color: rgb(255, 192, 192);
   font-size: 1.2rem;
-  height: 3vh;
-}
-
-.error-box p {
-  display: none;
-  font-size: inherit;
+  
 }

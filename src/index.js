@@ -79,10 +79,9 @@ async function get_weather(location){
         response = await fetch(`${Base_API}${location}?unitGroup=metric&key=${API_KEY}`);
         result = await response.json();
         return result;
-    
     }
     catch(err) {
-        errorbox.style.display = "block";
+        errorbox.textContent = "City Not Found";
     }
 }
 
@@ -98,7 +97,7 @@ function updateUI(data){
     let current = data.currentConditions;
     let days = data.days;
     console.log(data)
-    errorbox.style.display = "none";
+    errorbox.textContent = "";
     card.innerHTML = `
      <h1 class="city">${data.resolvedAddress}</h1>
 
@@ -174,12 +173,13 @@ function handleSearch(){
     const location = formatString(inp_value);
 
     if(!location){
-        alert("Please Insert Location");
+        errorbox.textContent = "Insert city name.";
         return
     };
+    errorbox.textContent = "Loading...";
     let res = get_weather(location).then(
         (data) =>{
-         updateUI(data);
+            updateUI(data);
         }
     )
 }
